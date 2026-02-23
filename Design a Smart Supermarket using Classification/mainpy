@@ -1,0 +1,74 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+
+
+# 1 Load Data
+df = pd.read_csv("data.csv")
+
+# -----------------------------
+# 2 Classification
+# -----------------------------
+
+# Demand Classification based on Sales
+def classify_demand(sales):
+    if sales > 100:
+        return "High"
+    elif sales >= 50:
+        return "Medium"
+    else:
+        return "Low"
+
+df["Demand_Level"] = df["Sales"].apply(classify_demand)
+
+# Expiry Classification
+def classify_expiry(days):
+    if days <= 7:
+        return "Short-term"
+    elif days <= 60:
+        return "Medium-term"
+    else:
+        return "Long-term"
+
+df["Expiry_Type"] = df["Expiry_Days"].apply(classify_expiry)
+
+# Price Classification
+def classify_price(price):
+    if price < 20:
+        return "Cheap"
+    elif price <= 50:
+        return "Moderate"
+    else:
+        return "Expensive"
+
+df["Price_Level"] = df["Price"].apply(classify_price)
+
+# -----------------------------
+# 3 Simple Analysis
+# -----------------------------
+
+print("\nProducts by Category:")
+print(df["Category"].value_counts())
+
+print("\nProducts by Demand Level:")
+print(df["Demand_Level"].value_counts())
+
+print("\nProducts by Expiry Type:")
+print(df["Expiry_Type"].value_counts())
+
+print("\nHigh Demand Products:")
+print(df[df["Demand_Level"] == "High"])
+
+# -----------------------------
+# 4 Save Updated File
+# -----------------------------
+
+df.to_csv("classified_data.csv", index=False)
+
+print("\nClassification Completed ✅")
+
+df["Category"].value_counts().plot(kind="bar")
+plt.title("Products by Category")
+plt.xlabel("Category")
+plt.ylabel("Count")
+plt.show()
